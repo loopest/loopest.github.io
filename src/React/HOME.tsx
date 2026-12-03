@@ -3,7 +3,7 @@ const HOMEGIF = () => (
     <img
   src={`${import.meta.env.BASE_URL}HOME.gif`}
   alt=""
-  className="absolute inset-0 w-full h-full object-contain"
+  className="absolute inset-0 w-full h-full object-contain scale-125"
 />
     <div className="absolute inset-0 bg-black/30 pointer-events-none" />
   </div>
