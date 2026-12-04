@@ -15,7 +15,7 @@ const hasMultiple = project.images.length > 1;
 ---
 
 <Layout title={project.title}>
-  <main class="max-w-4xl mx-auto px-6 py-24 text-[var(--white)]">
+    <main class="max-w-4xl mx-auto px-6 py-24 text-[var(--white)]">
     <a
       href={`${base}/#projects`}
       class="text-sm text-[var(--white-icon)] hover:text-white transition"
@@ -26,32 +26,33 @@ const hasMultiple = project.images.length > 1;
     <h1 class="mt-6 text-4xl md:text-5xl font-medium">{project.title}</h1>
     <span class="text-sm text-[var(--white-icon)]">{project.status}</span>
     <p class="mt-4 text-lg text-[var(--white-icon)]">{project.summary}</p>
+    <p class="mt-6 leading-relaxed">{project.description}</p>
 
     {project.video && (
       <video
-        class="mt-10 w-full rounded-2xl border border-[#ffffff10]"
-        src={mediaUrl(project.slug, project.video)}
+        class="mt-10 w-full rounded-2xl border border-[#ffffff10] bg-black"
         controls
         playsinline
         preload="metadata"
-      />
+      >
+        <source src={mediaUrl(project.slug, project.video)} type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
     )}
 
     {project.images.length > 0 && (
-      <div class="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2">
+      <div class="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2 items-start">
         {project.images.map((img: string) => (
           <img
             data-gallery-img
             src={mediaUrl(project.slug, img)}
             alt={project.title}
             loading="lazy"
-            class="w-full h-56 object-cover rounded-2xl border border-[#ffffff10] cursor-zoom-in hover:opacity-90 transition"
+            class="w-full h-auto rounded-2xl border border-[#ffffff10] bg-[#101010] cursor-zoom-in hover:opacity-90 transition"
           />
         ))}
       </div>
     )}
-
-    <p class="mt-10 leading-relaxed">{project.description}</p>
 
     <div class="mt-8">
       <a
