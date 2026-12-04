@@ -39,18 +39,6 @@ const hasMultiple = project.images.length > 1;
         Your browser does not support the video tag.
       </video>
     )}
-
-    {project.images.length > 0 && (
-      <div class="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2 items-start">
-        {project.images.map((img: string) => (
-          <img
-            data-gallery-img
-            src={mediaUrl(project.slug, img)}
-            alt={project.title}
-            loading="lazy"
-            class="w-full h-auto rounded-2xl border border-[#ffffff10] bg-[#101010] cursor-zoom-in hover:opacity-90 transition"
-          />
-        ))}
       </div>
     )}
 
