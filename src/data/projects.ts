@@ -23,7 +23,7 @@ export const projects: Project[] = [
     title: "Digital FM Radio",
     cover: "img1.jpeg",
     link: "https://github.com",
-    preview: "https://example.com",
+    preview: "https://loopest.github.io/projects/project-one/",
     status: "Completed",
     summary: "An Arduino based low cost digital FM radio.",
     description:
