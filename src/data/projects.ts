@@ -21,7 +21,7 @@ export const projects: Project[] = [
   {
     slug: "project-one",
     title: "Digital FM Radio",
-    cover: "https://placehold.co/600x400/1a1a1a/ffffff?text=Project+One",
+    cover: "img1.jpeg",
     link: "https://github.com",
     preview: "https://example.com",
     status: "Completed",
