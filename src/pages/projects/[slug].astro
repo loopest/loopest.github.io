@@ -25,6 +25,19 @@ const hasMultiple = project.images.length > 1;
 
     <h1 class="mt-6 text-4xl md:text-5xl font-medium">{project.title}</h1>
     <span class="text-sm text-[var(--white-icon)]">{project.status}</span>
+
+{project.images.length > 0 && (
+      <div class="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2 items-start">
+        {project.images.map((img: string) => (
+          <img
+            data-gallery-img
+            src={mediaUrl(project.slug, img)}
+            alt={project.title}
+            loading="lazy"
+            class="w-full h-auto rounded-2xl border border-[#ffffff10] bg-[#101010] cursor-zoom-in hover:opacity-90 transition"
+          />
+        ))}
+
     <p class="mt-4 text-lg text-[var(--white-icon)]">{project.summary}</p>
     <p class="mt-6 leading-relaxed">{project.description}</p>
 
