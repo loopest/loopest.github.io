@@ -26,6 +26,8 @@ const hasMultiple = project.images.length > 1;
     <h1 class="mt-6 text-4xl md:text-5xl font-medium">{project.title}</h1>
     <span class="text-sm text-[var(--white-icon)]">{project.status}</span>
 
+    <p class="mt-10 text-lg text-[var(--white-icon)]">{project.summary}</p>
+
     {/* 1. IMAGES ON TOP */}
     {project.images.length > 0 && (
       <div class="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2 items-start">
@@ -41,8 +43,7 @@ const hasMultiple = project.images.length > 1;
       </div>
     )}
 
-    {/* 2. INFO */}
-    <p class="mt-10 text-lg text-[var(--white-icon)]">{project.summary}</p>
+
     <p class="mt-4 leading-relaxed">{project.description}</p>
 
     {/* 3. VIDEO AT THE BOTTOM */}
