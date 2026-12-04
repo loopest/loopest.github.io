@@ -1,0 +1,72 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { projects, base, mediaUrl } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={project.title}>
+  <main class="max-w-4xl mx-auto px-6 py-24 text-[var(--white)]">
+    <a
+      href={`${base}/#projects`}
+      class="text-sm text-[var(--white-icon)] hover:text-white transition"
+    >
+      ← Back to projects
+    </a>
+
+    <h1 class="mt-6 text-4xl md:text-5xl font-medium">{project.title}</h1>
+    <span class="text-sm text-[var(--white-icon)]">{project.status}</span>
+    <p class="mt-4 text-lg text-[var(--white-icon)]">{project.summary}</p>
+
+    {project.video && (
+      <video
+        class="mt-10 w-full rounded-2xl"
+        src={mediaUrl(project.slug, project.video)}
+        controls
+        playsinline
+        preload="metadata"
+      />
+    )}
+
+    {project.images.length > 0 && (
+      <div class="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+        {project.images.map((img) => (
+          <img
+            src={mediaUrl(project.slug, img)}
+            alt={project.title}
+            loading="lazy"
+            class="w-full h-48 object-cover rounded-2xl"
+          />
+        ))}
+      </div>
+    )}
+
+    <p class="mt-10 leading-relaxed">{project.description}</p>
+
+    <div class="mt-8 flex gap-3">
+      <a
+        href={project.preview}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full border border-[var(--white-icon-tr)] bg-[#1414149c] px-5 py-2 text-[var(--white-icon)] hover:text-white hover:bg-[var(--white-icon-tr)] transition"
+      >
+        Live preview ↗
+      </a>
+      <a
+        href={project.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full border border-[var(--white-icon-tr)] bg-[#1414149c] px-5 py-2 text-[var(--white-icon)] hover:text-white hover:bg-[var(--white-icon-tr)] transition"
+      >
+        GitHub
+      </a>
+    </div>
+  </main>
+</Layout>
