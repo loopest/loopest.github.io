@@ -20,14 +20,14 @@ export const mediaUrl = (slug: string, file: string) =>
 export const projects: Project[] = [
   {
     slug: "project-one",
-    title: "Project One",
+    title: "Digital FM Radio",
     cover: "https://placehold.co/600x400/1a1a1a/ffffff?text=Project+One",
     link: "https://github.com",
     preview: "https://example.com",
-    status: "Deployed",
-    summary: "One line about what this project is.",
+    status: "Completed",
+    summary: "An Arduino based low cost digital FM radio.",
     description:
-      "A short paragraph explaining what you built, why, and what you learned.",
+      "In this project I have designed and implemented an simple FM Radio device using the radio module TEA5767 with Ardunio Nano microcontroller and few more essential compoenents. The device is powered by an single 18650 Lithium-Ion battery, supported by a dedicated charging circuit. The objective of the project is to understand the principles of the radio technology and how modern radio modules like the TEA5767 work with microcontrollers. The system successully receives FM stations across the standard 87.5-108 MHz band and provides control options like manual frequency tuning, preset station selection and mute functionality. After several circuit designs on a breadboard, the final circuit was assembled on a perforated board (perf board/zero pcb). The circuit also includes a speaker connected to the board through an amplifier module, which is then linked to a TRRS module. The TRRS module is connected to the TEA5767 via an AUX connection. External speakers or headphones/earphones can also be connected to the TEA5767 module via 3.5mm jack.",
     images: [
       "https://placehold.co/800x500/1a1a1a/ffffff?text=Screenshot+1",
       "https://placehold.co/800x500/1a1a1a/ffffff?text=Screenshot+2",
