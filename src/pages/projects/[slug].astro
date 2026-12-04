@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { projects, base, mediaUrl } from "../../data/projects";
+import type { Project } from "../../data/projects";
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -8,6 +9,9 @@ export function getStaticPaths() {
     props: { project },
   }));
 }
+
+const { project } = Astro.props as { project: Project };
+---
 
 const { project } = Astro.props;
 ---
@@ -37,7 +41,7 @@ const { project } = Astro.props;
 
     {project.images.length > 0 && (
       <div class="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-        {project.images.map((img) => (
+{project.images.map((img: string) => (
           <img
             src={mediaUrl(project.slug, img)}
             alt={project.title}
