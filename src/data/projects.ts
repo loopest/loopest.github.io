@@ -33,7 +33,7 @@ video: "demo.mp4",
   },
   {
     slug: "project-two",
-    title: "Project Two",
+    title: "Peltier Based Smart Cloud Chamber",
     cover: "https://placehold.co/600x400/1a1a1a/ffffff?text=Project+Two",
     link: "https://github.com",
     preview: "https://example.com",
