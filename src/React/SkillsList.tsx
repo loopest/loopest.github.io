@@ -21,7 +21,7 @@ const SkillsList = () => {
       "Astronomy & Astrophysics",
       ],
     "Tinkering": [
-      "PCB Design & Soldering,
+      "PCB Design & Soldering",
       "Embedded Programming",
       "3D CAD Modeling",
     ],
